@@ -1,0 +1,45 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+<h1>EDIT COURSES</h1>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Course Title</label>
+    <input type="text" id="first_name," name="title" placeholder="Course Title..." value="{{data.title}}" />
+
+    <label>Mark</label>
+    <input type="text" id="last_name," name="mark" placeholder="Mark..." value="{{data.mark}}" />
+
+    <label>Department</label>
+    <select name="department">
+
+        <option>----</option>
+        <option value="CSE" 
+        {% if data.department == 'CSE' %}
+            selected
+        {% endif %}
+            >CSE</option>
+        <option value="EEE"
+        {% if data.department == 'EEE' %}
+            selected
+        {% endif %}
+            >EEE</option>
+
+    </select>
+    
+    <label>Start Date</label>
+    <input type="date" id="date_of_birth," name="start_date" placeholder="Start Date..." value="{{data.start_date|date:'Y-m-d'}}"/>
+
+    <label>Course Image</label>
+        {% if data.course_image %}
+          <img src="{{ data.course_image.url }}" height="50px" />
+          {% else %} No Image
+        {% endif %}
+        <br>
+    <input type="file" name="course_image" />
+
+    <input type="submit" value="Submit" />
+  </form>
+{% endblock %}

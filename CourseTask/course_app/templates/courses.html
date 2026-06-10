@@ -1,0 +1,41 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+<h1>Courses</h1>
+<p>
+    <a href="{% url 'add_courses' %}">+ Add New Courses</a>
+</p>
+<table>
+    <tr>
+      <th>Serial Number</th>
+      <th>Course Title</th>
+      <th>Mark</th>
+      <th>Department</th>
+      <th>Start Date</th>
+      <th>Course Image</th>
+      <th>Action</th>
+    </tr>
+
+    {% for d in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ d.title }}</td>
+        <td>{{ d.mark }}</td>
+        <td>{{ d.department }}</td>
+        <td>{{ d.start_date }}</td>
+        <td>
+          {% if d.course_image %}
+            <img src="{{ d.course_image.url }}" height="50px" />
+            {% else %} No Image
+          {% endif %}
+          
+        </td>
+        <td>
+          <a href="{% url 'delete_courses' d.id %}">Delete</a>
+          <a href="{% url 'edit_courses' d.id %}">Edit</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+
+{% endblock %}

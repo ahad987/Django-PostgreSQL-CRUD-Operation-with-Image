@@ -1,0 +1,32 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+<h1>ADD NEW COURSES</h1>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Course Title</label>
+    <input type="text" id="first_name," name="title" placeholder="Course Title..." />
+
+    <label>Mark</label>
+    <input type="text" id="last_name," name="mark" placeholder="Mark..." />
+
+    <label>Department</label>
+    <select name="department">
+
+        <option>----</option>
+        <option value="CSE">CSE</option>
+        <option value="EEE">EEE</option>
+
+    </select>
+    
+    <label>Start Date</label>
+    <input type="date" id="date_of_birth," name="start_date" placeholder="Start Date..." />
+
+    <label>Course Image</label>
+    <input type="file" name="course_image" />
+
+    <input type="submit" value="Submit" />
+  </form>
+{% endblock %}
